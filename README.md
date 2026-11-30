@@ -10,6 +10,10 @@ Unter Einstellungen ist das Design als **Hell, Dunkel oder Systemeinstellung** w
 
 **Stand der Verifikation:** Automatisierte API-, Zugriffs-, Preis-, Absturz- und Browserprüfungen verwenden lokale, aus den gelieferten HTML-Strukturen abgeleitete Fixtures. Ein echter OTTO-Kauf, der Discord-Kanal und iPhone-Push sind ohne deine Zugänge/Domain noch nicht live geprüft. Die Login- und Bestellbestätigungsseiten wurden nicht mitgeliefert. Login erfolgt deshalb interaktiv; Bestellbestätigung ist bewusst streng und kann bei abweichender OTTO-Seite eine manuelle Prüfung verlangen. Ein PayPal-Link kann an Browser/Cookies gebunden sein. Seine Nutzbarkeit auf einem anderen Gerät muss mit deinem echten Ablauf überprüft werden.
 
+## GitHub Actions Deployment
+
+Automatisches Deployment auf den Hostinger-VPS bei Push auf main oder manuell: [Einrichtung, GitHub-Secrets und Server-Voraussetzungen](deploy/GITHUB_ACTIONS.md). Der Workflow liegt unter .github/workflows/deploy-hostinger.yml und erhält die Server-Konfiguration und Datenvolumes.
+
 ## Hostinger
 
 Für dieses Paket ist ein **Linux-VPS mit Docker Compose** vorgesehen. Hostinger beschreibt bei seinem Node.js-Web-/Cloud-Hosting Einschränkungen für dauerhafte Hintergrund-Worker und zusätzliche Dienste; für solche Anwendungen verweist Hostinger auf VPS: [offizielle Hosting-Limits](https://www.hostinger.com/support/hostinger-node-js-limits-for-web-and-cloud-plans/). Ein Upload der Frontend-Dateien allein reicht für Browser-Sitzungen und Discord nicht.
@@ -102,7 +106,7 @@ npm run setup:keys
 npm test
 ```
 
-Die zwölf Tests prüfen Mandantentrennung, nur einmal verwendbare Einladungen, CSRF, verschlüsselte Daten, Discord-Beispielerkennung, Preis-/Mengen-/Servicegrenzen, Crash-Sperren, Pausieren vor dem Kauf, HTML-Preisauslese, Desktop-/Mobiloberfläche und den simulierten Browserablauf bis zur PayPal-Weiterleitung. Zusätzlich prüfen sie Theme-Persistenz, Systemdesign-Wechsel und das Hinzufügen einer Variante zur Merkliste mit exakt dem vorgegebenen Request, den richtigen Cookies, Fehlerantworten und Bestätigung nach Neuladen. Die Snapshot-Auslese wurde außerdem direkt mit den gelieferten Warenkorb- und Checkout-HTML-Dateien geprüft: Variante, Menge, Preis, Versand und Zahlungsart werden erkannt. UI-Screenshots liegen nach `npm test` lokal unter `.cache/screenshots`. Der Docker-Build konnte in der Entwicklungsumgebung ohne Docker nicht ausgeführt werden und muss auf dem VPS geprüft werden.
+Die zwölf Anwendungstests prüfen Mandantentrennung, nur einmal verwendbare Einladungen, CSRF, verschlüsselte Daten, Discord-Beispielerkennung, Preis-/Mengen-/Servicegrenzen, Crash-Sperren, Pausieren vor dem Kauf, HTML-Preisauslese, Desktop-/Mobiloberfläche und den simulierten Browserablauf bis zur PayPal-Weiterleitung. Zusätzlich prüfen sie Theme-Persistenz, Systemdesign-Wechsel und das Hinzufügen einer Variante zur Merkliste mit exakt dem vorgegebenen Request, den richtigen Cookies, Fehlerantworten und Bestätigung nach Neuladen. Die Snapshot-Auslese wurde außerdem direkt mit den gelieferten Warenkorb- und Checkout-HTML-Dateien geprüft: Variante, Menge, Preis, Versand und Zahlungsart werden erkannt. UI-Screenshots liegen nach `npm test` lokal unter `.cache/screenshots`. Der Docker-Build konnte in der Entwicklungsumgebung ohne Docker nicht ausgeführt werden und muss auf dem VPS geprüft werden.
 
 ## Betrieb und Daten
 
