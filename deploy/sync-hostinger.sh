@@ -6,7 +6,7 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 : "${HOSTINGER_USER:?Set the HOSTINGER_USER Actions secret.}"
 : "${HOSTINGER_SSH_KEY:?Set the HOSTINGER_SSH_KEY Actions secret.}"
 : "${HOSTINGER_KNOWN_HOSTS:?Set the HOSTINGER_KNOWN_HOSTS Actions secret.}"
-port="${HOSTINGER_PORT:-22}"
+port="${HOSTINGER_PORT:-65002}"
 deploy_path="${HOSTINGER_PATH:-/opt/otto-checkout-tool}"
 project="${HOSTINGER_COMPOSE_PROJECT:-otto-checkout-tool}"
 

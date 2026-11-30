@@ -4,6 +4,8 @@ Die Action in `.github/workflows/deploy-hostinger.yml` führt bei Pushes auf `ma
 
 Der Workflow überträgt den Repository-Code per SSH/rsync, baut das Docker-App-Image auf dem VPS und aktualisiert App und Caddy. Er wartet auf den Container-Gesundheitscheck und prüft `/api/health` innerhalb des App-Containers. Die öffentliche Domain und ihre HTTPS-Erreichbarkeit werden dadurch noch nicht geprüft. Während des Neustarts können die Website und laufende Browseraktionen kurz unterbrochen werden.
 
+Der SSH-Port ist auf den von dir angegebenen Hostinger-Port **65002** voreingestellt. Eine GitHub-Variable `HOSTINGER_PORT` hat Vorrang: Ein vorhandener Wert `22` muss dort auf `65002` geaendert werden. Fuer einen spaeteren VPS den tatsaechlichen VPS-SSH-Port eintragen. Diese Portkorrektur ermoeglicht noch keinen Docker-Betrieb auf Premium Web Hosting; der Deployment-Teil dieses Workflows setzt weiterhin einen VPS voraus.
+
 ## Einmalig auf dem VPS vorbereiten
 
 Docker Engine mit Compose v2, Bash, rsync und die üblichen Linux-Werkzeuge `realpath` und `flock` müssen installiert sein. Der SSH-Benutzer braucht Schreibrechte im Projektordner und Zugriff auf Docker, ohne interaktive sudo-/Passwortabfrage. Für Chromium gelten weiterhin die in der Haupt-README beschriebenen Sandbox-Anforderungen.
@@ -41,7 +43,7 @@ Im GitHub-Repository unter **Settings → Secrets and variables → Actions → 
 Zum Ermitteln der Host-Key-Zeilen:
 
 ```sh
-ssh-keyscan -H -p 22 DEIN_VPS_HOST > hostinger-known-hosts
+ssh-keyscan -H -p 65002 DEIN_VPS_HOST > hostinger-known-hosts
 ssh-keygen -lf hostinger-known-hosts
 ```
 
@@ -51,7 +53,7 @@ Unter demselben GitHub-Menü bei **Variables** optional setzen:
 
 | Variable | Standard |
 | --- | --- |
-| `HOSTINGER_PORT` | `22` |
+| `HOSTINGER_PORT` | `65002` |
 | `HOSTINGER_PATH` | `/opt/otto-checkout-tool` |
 | `HOSTINGER_COMPOSE_PROJECT` | `otto-checkout-tool` |
 

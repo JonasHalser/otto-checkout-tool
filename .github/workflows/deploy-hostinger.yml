@@ -53,7 +53,7 @@ jobs:
           HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
           HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
           HOSTINGER_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
-          HOSTINGER_PORT: ${{ vars.HOSTINGER_PORT || '22' }}
+          HOSTINGER_PORT: ${{ vars.HOSTINGER_PORT || '65002' }}
           HOSTINGER_PATH: ${{ vars.HOSTINGER_PATH || '/opt/otto-checkout-tool' }}
           HOSTINGER_COMPOSE_PROJECT: ${{ vars.HOSTINGER_COMPOSE_PROJECT || 'otto-checkout-tool' }}
         run: bash deploy/sync-hostinger.sh
