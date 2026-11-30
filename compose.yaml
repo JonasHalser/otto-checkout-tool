@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      PORT: 3000
+      DATA_DIR: /app/data
+      NODE_ENV: production
+      TRUST_PROXY: 1
+    volumes:
+      - checkout_data:/app/data
+    shm_size: 1gb
+    security_opt:
+      - seccomp=./deploy/seccomp_profile.json
+    expose:
+      - "3000"
+    stop_grace_period: 60s
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?APP_DOMAIN in .env setzen}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  checkout_data:
+  caddy_data:
+  caddy_config:
